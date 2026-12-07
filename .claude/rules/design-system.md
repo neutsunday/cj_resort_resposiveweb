@@ -32,8 +32,10 @@ sx={{ p: 2, m: 3, gap: 1 }}
 ```
 
 #### 아이콘
-- @mui/icons-material, pixelarticons 아이콘 우선 사용
-- `src/stories/style/Icons.stories.jsx` 참고
+- 새로 만드는 컴포넌트는 Lucide(`lucide-react`) 아이콘을 쓴다. `import { CalendarCheck } from 'lucide-react';`
+- 색은 `color="currentColor"`(기본값)로 두고 부모의 theme 색을 물려받는다. 크기·선 굵기는 기본값(24px, 2)을 쓴다.
+- 스타터킷 기존 컴포넌트의 @mui/icons-material, pixelarticons는 그대로 둔다. 새 코드에 섞어 쓰지 않는다.
+- `src/stories/style/LucideIcons.stories.jsx` 참고
 
 ### 3. 토큰을 바꾸는 순서 (CRITICAL)
 
