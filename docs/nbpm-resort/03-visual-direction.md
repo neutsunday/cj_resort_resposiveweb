@@ -9,7 +9,7 @@
 
 | 섹션 | 상태 | 비고 |
 |---|---|---|
-| 1. 무드 | 잠정 | 승인 대기 |
+| 1. 무드 | 잠정 | 01 v9 컨셉 반영, 승인 대기 |
 | 2. 레이아웃 전략 | 잠정 | 승인 대기 |
 | 3.1 색 | 잠정 | HTML 색 채택 |
 | 3.2 타이포 | 잠정 | 현재 테마 유지 |
@@ -19,7 +19,7 @@
 | 5. 변경 토큰 요약 | 잠정 | 개발자 테마 대조 전 |
 
 문서 상태: 작성 중
-개정: 2026-12-07 v5 · 변경: 3.3절에 아이콘(Lucide) 행 추가
+개정: 2026-12-07 v6 · 변경: 01 v9 컨셉에 맞춰 무드와 근거 이름 수정
 
 비고:
 - 색은 사용자 승인으로 통합안 HTML의 값을 따른다. 서체·레이아웃·컴포넌트 모양은 HTML을 참고하지 않는다 (01 비고 03 제약).
@@ -32,8 +32,8 @@
 
 ## 1. 무드
 
-- 키워드 (01 3.2절에서 파생): Quiet Monochrome(정돈) · Numbers Forward(명료함·신뢰) · Photo-led Calm(여유·품격)
-- 태도 선언: 색은 무채색이 말하고 리조트 색은 표시로만 쓴다. 숫자가 화면에서 가장 크다. 분위기는 사진이 만든다.
+- 키워드 (01 3.1·3.2절에서 파생): Quiet Monochrome(정돈) · Numbers Forward(명료함, Abundance) · Photo-led Calm(여유·품격·프라이빗, Scenery)
+- 태도 선언: 색은 무채색이 말하고 리조트 색은 표시로만 쓴다. 남은 쉼의 숫자가 화면에서 가장 크다. 분위기는 각 리조트의 사진이 만든다. 한 화면에 많이 담지 않고 붐비지 않게 비워 둔다.
 - 하지 않는 것: 그라디언트, 글래스모피즘, 장식용 스크롤 연출, 큰 면적의 색 배경, 겹겹이 쌓은 그림자
 
 ---
@@ -84,17 +84,17 @@
 
 | 역할 | 이름 | 값 | MUI 토큰 | 근거 (01 3절) |
 |---|---|---|---|---|
-| 주요 버튼, 강조 숫자 | Key Black | grey.900 (잠정) | `palette.primary.main` | 한눈에 |
-| 본문 글자 | Ink | grey.800 (잠정) | `palette.text.primary` | 한눈에 |
+| 주요 버튼, 강조 숫자 | Key Black | grey.900 (잠정) | `palette.primary.main` | Abundance |
+| 본문 글자 | Ink | grey.800 (잠정) | `palette.text.primary` | 명료함 |
 | 보조 글자, 캡션 | Sub Gray | grey.600 (잠정) | `palette.text.secondary` | 정돈 |
 | 비활성 글자 | Muted Gray | grey.400 (잠정) | `palette.text.disabled` | 정돈 |
 | 구분선 | Line | grey.100 (잠정) | `palette.divider` | 정돈 |
-| 사진 위 어두운 면 | Panel Teal | `#0E2A33` (잠정) | `palette.secondary.main` | 환대 |
-| 경고, 일요일, 확인 필요 | Alert Red | `#C0392B` (잠정) | `palette.error.main` | 투명함 |
-| 무료 취소, 토요일 | Free Blue | `#1F5FA8` (잠정) | `palette.info.main` | 투명함 |
-| 나인브릿지 표시 | Nine Bridges Green | nb.700 (잠정) | `palette.resort.nb` | 환대 |
-| 스타빌 표시 | Starville Sand | sv.400 (잠정) | `palette.resort.sv` | 환대 |
-| 해슬리 햄릿 표시 | Hamlet Brown | hm.800 (잠정) | `palette.resort.hm` | 환대 |
+| 사진 위 어두운 면 | Panel Teal | `#0E2A33` (잠정) | `palette.secondary.main` | Scenery |
+| 경고, 일요일, 확인 필요 | Alert Red | `#C0392B` (잠정) | `palette.error.main` | 명료함 |
+| 무료 취소, 토요일 | Free Blue | `#1F5FA8` (잠정) | `palette.info.main` | 명료함 |
+| 나인브릿지 표시 | Nine Bridges Green | nb.700 (잠정) | `palette.resort.nb` | Scenery |
+| 스타빌 표시 | Starville Sand | sv.400 (잠정) | `palette.resort.sv` | Scenery |
+| 해슬리 햄릿 표시 | Hamlet Brown | hm.800 (잠정) | `palette.resort.hm` | Scenery |
 
 흰 배경 대비 (WCAG 계산값):
 
@@ -118,10 +118,10 @@
 | 역할 | 서체 | 방향 (웨이트·크기·자간) | MUI variant | 근거 (01 3절) |
 |---|---|---|---|---|
 | 제목 (한글) | Pretendard Variable | 800~900, 행간 1.2~1.4 | h1~h6 | 품격 |
-| 리조트명 (영문) | Outfit | 700~900 | h1~h6 영문 부분 | 환대 |
+| 리조트명 (영문) | Outfit | 700~900 | h1~h6 영문 부분 | Scenery |
 | 본문 | Pretendard Variable | 400, 16px, 행간 1.6 | body1 | 명료함 |
 | 보조 | Pretendard Variable | 400, 14px, 행간 1.6 | body2 | 정돈 |
-| 한도·요금 숫자 | Pretendard Variable | 600 이상, 고정폭 숫자 | numeric (신규) | 신뢰 |
+| 한도·요금 숫자 | Pretendard Variable | 600 이상, 고정폭 숫자 | numeric (신규) | Abundance |
 
 비고:
 - 서체는 현재 테마를 그대로 쓴다. 바뀌는 것은 숫자용 variant 하나뿐이다.
@@ -135,7 +135,7 @@
 | elevation | 블러만 쓰는 은은한 그림자 | 현재 shadows (유지) | 여유 |
 | 그림자 쓰는 곳 | 시트, 하단 고정 바만 | 카드·버튼에는 없음 | 02 4절 원칙 2 |
 | 시트 전환 | 짧게 올라오고 내려감 | 225ms / 195ms (유지) | 02 4절 원칙 2 |
-| 상태 표현 | 색과 글자·기호를 같이 | 마감·오픈 예정에 문구 병기 | 투명함 |
+| 상태 표현 | 색과 글자·기호를 같이 | 마감·오픈 예정에 문구 병기 | 명료함 |
 | 아이콘 | 선 아이콘 한 세트, Lucide | `lucide-react` 기본값 24px, 선 2 (잠정), 색은 글자색을 따름 | 정돈 |
 
 ### 3.4 색 단계 (Primitive)
@@ -196,31 +196,31 @@ Grey (무채색, HTML에서 쓰인 회색 값으로 구성):
   - LOOK: as-shot resort photo, 색 보정·필터 없음
   - SUBJECT: 리조트 3곳 대표 풍경 한 장씩 (`hero-nb`, `hero-sv`, `hero-hm`)
   - 하지 않는 것: 그라디언트 덮개, 흐림 처리
-  - 근거: 01 3.1 환대, 03 1절 Photo-led Calm, 03 3.1 Panel Teal
+  - 근거: 01 3.1 Scenery, 03 1절 Photo-led Calm, 03 3.1 Panel Teal
 - **객실 사진**
   - FORMAT: 4:3, 카드에는 대표 1장, 시트에는 갤러리
   - LOOK: as-shot resort photo, 원본 비율 유지
   - SUBJECT: 객실 6개 타입의 내부
   - 하지 않는 것: 다른 객실 사진 대체, 생성 이미지
-  - 근거: 01 3.1 투명함, 02 3.3절 요약·상세 단계
+  - 근거: 01 3.2 명료함, 02 3.3절 요약·상세 단계
 - **시설·오퍼 썸네일**
   - FORMAT: 1:1, 카드 폭 이하로만 표시 (원본 480px)
   - LOOK: as-shot resort photo
   - SUBJECT: 시설, 액티비티, 다이닝, 오퍼 각 1장
   - 하지 않는 것: 원본보다 크게 늘린 표시
-  - 근거: 01 3.1 투명함, `appendix-content-inventory.md` 3절
+  - 근거: 01 3.2 명료함, `appendix-content-inventory.md` 3절
 - **360° 파노라마**
   - FORMAT: 2:1 등장방형, 2048×1024
   - LOOK: equirectangular photo
   - SUBJECT: 거실·침실·욕실 샘플 1세트, 화면에 "예시" 표시
   - 하지 않는 것: 예시 표시 없이 다른 객실처럼 보여주기
-  - 근거: 01 3.1 투명함, 02 3.3절 공간 단계
+  - 근거: 01 3.2 명료함, 02 3.3절 공간 단계
 - **리조트 로고**
   - FORMAT: SVG, 단색 또는 원색 그대로
   - LOOK: brand mark
   - SUBJECT: 나인브릿지, 스타빌, 해슬리 햄릿 (사용자 보유)
   - 하지 않는 것: 로고 변형, 리조트 악센트로 다시 칠하기
-  - 근거: 01 3.1 환대, 03 3.1 리조트 악센트
+  - 근거: 01 3.1 Scenery, 03 3.1 리조트 악센트
 
 ### 4.1 레퍼런스 (사용자 제공만)
 
