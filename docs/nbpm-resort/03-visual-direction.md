@@ -19,7 +19,7 @@
 | 5. 변경 토큰 요약 | 잠정 | 개발자 테마 대조 전 |
 
 문서 상태: 작성 중
-개정: 2026-12-07 v3 · 변경: 3.4절 비고에 기준 단계 근거와 색 값 변경 가능성 추가
+개정: 2026-12-07 v4 · 변경: 5절 색 토큰을 잠정값으로 테마에 반영, light/dark 자동 계산 행 추가
 
 비고:
 - 색은 사용자 승인으로 통합안 HTML의 값을 따른다. 서체·레이아웃·컴포넌트 모양은 HTML을 참고하지 않는다 (01 비고 03 제약).
@@ -244,6 +244,7 @@ Grey (무채색, HTML에서 쓰인 회색 값으로 구성):
 | `palette.secondary.main` | `blueGrey[900]` | `#0E2A33` (잠정) | 사진 위 면 | 3.1 Panel Teal |
 | `palette.error.main` | `#d32f2f` | `#C0392B` (잠정) | 경고, 일요일 | 3.1 Alert Red |
 | `palette.info.main` | `#0288d1` | `#1F5FA8` (잠정) | 무료 취소, 토요일 | 3.1 Free Blue |
+| `palette.secondary`, `.error`, `.info`의 `.light`, `.dark` | MUI 기본 고정값 | MUI 자동 계산 (잠정) | 상태 변화 | 3.1 Panel Teal, Alert Red, Free Blue |
 | `palette.grey[50~900]` | MUI 기본 grey | 3.4 Grey 표 (잠정) | Semantic 색의 원천 | 3.4 Grey |
 | `palette.resort.nb[50~900]` | (없음) | 3.4 nb 열, main=700 (잠정) | 리조트 표시 | 3.1 Nine Bridges Green |
 | `palette.resort.sv[50~900]` | (없음) | 3.4 sv 열, main=400 (잠정) | 리조트 표시 | 3.1 Starville Sand |

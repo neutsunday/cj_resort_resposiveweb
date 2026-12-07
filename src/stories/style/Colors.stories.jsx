@@ -9,15 +9,6 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import { useTheme } from '@mui/material/styles';
 import {
-  blue,
-  blueGrey,
-  grey,
-  red,
-  orange,
-  green,
-  lightBlue,
-} from '@mui/material/colors';
-import {
   DocumentTitle,
   PageContainer,
   SectionTitle,
@@ -31,8 +22,10 @@ export default {
   },
 };
 
-/** 팔레트 스케일 컴포넌트 - 큰 블록 형태 */
-const PaletteScale = ({ name, colorObj, description }) => (
+/** 팔레트 스케일 컴포넌트 - 큰 블록 형태. mainShade는 테두리로 기준 단계를 표시 */
+const PaletteScale = ({ name, colorObj, description, mainShade }) => {
+  const theme = useTheme();
+  return (
   <Box sx={ { mb: 6 } }>
     <Typography variant="h6" sx={ { fontWeight: 600, mb: 0.5 } }>{ name }</Typography>
     <Typography variant="body2" color="text.secondary" sx={ { mb: 2 } }>{ description }</Typography>
@@ -49,33 +42,24 @@ const PaletteScale = ({ name, colorObj, description }) => (
             alignItems: 'center',
             justifyContent: 'center',
             borderRadius: 1,
+            color: theme.palette.getContrastText(colorObj[shade]),
+            outline: shade === mainShade ? '2px solid' : 'none',
+            outlineColor: 'text.primary',
+            outlineOffset: 2,
           } }
         >
-          <Typography
-            variant="caption"
-            sx={ {
-              color: shade >= 400 ? 'white' : 'rgba(0,0,0,0.7)',
-              fontSize: 12,
-              fontWeight: 700,
-            } }
-          >
-            { shade }
+          <Typography variant="caption" sx={ { color: 'inherit', fontSize: 12, fontWeight: 700 } }>
+            { shade === mainShade ? `${shade} main` : shade }
           </Typography>
-          <Typography
-            variant="caption"
-            sx={ {
-              color: shade >= 400 ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.5)',
-              fontSize: 10,
-              fontFamily: 'monospace',
-            } }
-          >
+          <Typography variant="caption" sx={ { color: 'inherit', opacity: 0.75, fontSize: 10, fontFamily: 'monospace' } }>
             { colorObj[shade] }
           </Typography>
         </Box>
       )) }
     </Box>
   </Box>
-);
+  );
+};
 
 /** 시멘틱 토큰 블록 컴포넌트 */
 const SemanticColorBlock = ({ name, colorObj, description }) => {
@@ -132,7 +116,7 @@ const SemanticColorBlock = ({ name, colorObj, description }) => {
 };
 
 /** 단일 색상 블록 컴포넌트 */
-const SingleColorBlock = ({ name, color, hasBorder = false }) => (
+const SingleColorBlock = ({ name, color, hasBorder = false, isDarkText = hasBorder }) => (
   <Box
     sx={ {
       width: 120,
@@ -149,7 +133,7 @@ const SingleColorBlock = ({ name, color, hasBorder = false }) => (
     <Typography
       variant="caption"
       sx={ {
-        color: hasBorder ? 'rgba(0,0,0,0.7)' : 'white',
+        color: isDarkText ? 'rgba(0,0,0,0.7)' : 'white',
         fontSize: 12,
         fontWeight: 700,
       } }
@@ -159,7 +143,7 @@ const SingleColorBlock = ({ name, color, hasBorder = false }) => (
     <Typography
       variant="caption"
       sx={ {
-        color: hasBorder ? 'rgba(0,0,0,0.5)' : 'rgba(255,255,255,0.7)',
+        color: isDarkText ? 'rgba(0,0,0,0.5)' : 'rgba(255,255,255,0.7)',
         fontSize: 10,
         fontFamily: 'monospace',
       } }
@@ -186,24 +170,29 @@ export const Docs = {
         text: theme.palette.text,
         background: theme.palette.background,
         divider: theme.palette.divider,
+        resort: theme.palette.resort,
       },
     };
 
     // 토큰 값 (테이블용)
     const tokenValues = [
-      { token: 'primary.main', value: theme.palette.primary.main, description: '주요 브랜드 색상, CTA 버튼' },
+      { token: 'primary.main', value: theme.palette.primary.main, description: 'Key Black: 주요 버튼, 강조 숫자' },
       { token: 'primary.light', value: theme.palette.primary.light, description: 'hover 상태, 배경 강조' },
       { token: 'primary.dark', value: theme.palette.primary.dark, description: 'active 상태, 텍스트 강조' },
-      { token: 'secondary.main', value: theme.palette.secondary.main, description: '보조 액션, 태그' },
-      { token: 'error.main', value: theme.palette.error.main, description: '오류, 삭제, 위험' },
+      { token: 'secondary.main', value: theme.palette.secondary.main, description: 'Panel Teal: 사진 위 어두운 면' },
+      { token: 'error.main', value: theme.palette.error.main, description: 'Alert Red: 경고, 일요일, 확인 필요' },
       { token: 'warning.main', value: theme.palette.warning.main, description: '주의, 경고' },
       { token: 'success.main', value: theme.palette.success.main, description: '성공, 완료, 활성' },
-      { token: 'info.main', value: theme.palette.info.main, description: '정보, 안내' },
-      { token: 'text.primary', value: theme.palette.text.primary, description: '주요 텍스트' },
-      { token: 'text.secondary', value: theme.palette.text.secondary, description: '보조 텍스트, 캡션' },
+      { token: 'info.main', value: theme.palette.info.main, description: 'Free Blue: 무료 취소, 토요일' },
+      { token: 'text.primary', value: theme.palette.text.primary, description: 'Ink: 본문 글자' },
+      { token: 'text.secondary', value: theme.palette.text.secondary, description: 'Sub Gray: 보조 글자, 캡션' },
+      { token: 'text.disabled', value: theme.palette.text.disabled, description: 'Muted Gray: 비활성 글자에만' },
       { token: 'background.default', value: theme.palette.background.default, description: '페이지 배경' },
       { token: 'background.paper', value: theme.palette.background.paper, description: '카드, 모달 배경' },
-      { token: 'divider', value: theme.palette.divider, description: '구분선, 보더' },
+      { token: 'divider', value: theme.palette.divider, description: 'Line: 구분선, 보더' },
+      { token: 'resort.nb.main', value: theme.palette.resort.nb.main, description: 'Nine Bridges Green: 나인브릿지 표시' },
+      { token: 'resort.sv.main', value: theme.palette.resort.sv.main, description: 'Starville Sand: 스타빌 표시 (면으로만)' },
+      { token: 'resort.hm.main', value: theme.palette.resort.hm.main, description: 'Hamlet Brown: 해슬리 햄릿 표시' },
     ];
 
     return (
@@ -342,68 +331,75 @@ hover 시 error.dark로 어두워지게 해줘."` }
   },
 };
 
-/** 1. Color Palette - 원시 색상 */
+/** 1. Color Palette 본문: Grey와 리조트 3색 단계 */
+const PalettePage = () => {
+    const theme = useTheme();
+    const { grey, resort } = theme.palette;
+
+    // 흰 배경 위 글자로 쓸 수 있는 최소 단계 (4.5:1 이상, 03 3.4절)
+    const scaleGuide = [
+      { name: 'grey', main: '900 (Key Black)', textMin: '500' },
+      { name: 'resort.nb', main: '700', textMin: '600' },
+      { name: 'resort.sv', main: '400', textMin: '500' },
+      { name: 'resort.hm', main: '800', textMin: '500' },
+    ];
+
+    return (
+      <>
+        <DocumentTitle
+          title="Color Palette"
+          status="Available"
+          note="Primitive color scales (provisional)"
+          brandName="Design System"
+          systemName="Starter Kit"
+          version="1.0"
+        />
+        <PageContainer>
+          <Typography variant="h4" sx={ { fontWeight: 700, mb: 1 } }>
+            Color Palette (원시 색상)
+          </Typography>
+          <Typography variant="body1" color="text.secondary" sx={ { mb: 4 } }>
+            역할 색(Semantic)이 참조하는 단계값입니다. 같은 번호는 리조트와 상관없이 명도가 같습니다. 값은 잠정입니다.
+          </Typography>
+
+          <Divider sx={ { mb: 4 } } />
+
+          <PaletteScale name="Grey" colorObj={ grey } description="글자, 구분선, 옅은 면. Key Black(900), Ink(800), Sub Gray(600), Muted Gray(400), Line(100)" />
+          <PaletteScale name="Nine Bridges (resort.nb)" colorObj={ resort.nb } mainShade={ 700 } description="나인브릿지 표시. 기준 700" />
+          <PaletteScale name="Starville (resort.sv)" colorObj={ resort.sv } mainShade={ 400 } description="스타빌 표시. 기준 400은 면으로만, 글자색은 600" />
+          <PaletteScale name="Hamlet (resort.hm)" colorObj={ resort.hm } mainShade={ 800 } description="해슬리 햄릿 표시. 기준 800" />
+
+          <SectionTitle title="단계 가이드" description="기준 단계는 원래 색의 명도에 가장 가까운 단계입니다. 컴포넌트는 번호 대신 main으로 부릅니다." />
+
+          <TableContainer>
+            <Table size="small">
+              <TableHead>
+                <TableRow>
+                  <TableCell sx={ { fontWeight: 600 } }>스케일</TableCell>
+                  <TableCell sx={ { fontWeight: 600 } }>기준 단계 (main)</TableCell>
+                  <TableCell sx={ { fontWeight: 600 } }>흰 배경 글자 가능</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                { scaleGuide.map((row) => (
+                  <TableRow key={ row.name }>
+                    <TableCell sx={ { fontFamily: 'monospace', fontSize: 13 } }>{ row.name }</TableCell>
+                    <TableCell>{ row.main }</TableCell>
+                    <TableCell>{ row.textMin } 이상</TableCell>
+                  </TableRow>
+                )) }
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </PageContainer>
+      </>
+    );
+};
+
+/** 1. Color Palette - 원시 색상 (03 3.4절 Primitive) */
 export const Palette = {
   name: '1. Color Palette',
-  render: () => (
-    <>
-      <DocumentTitle
-        title="Color Palette"
-        status="Available"
-        note="MUI default color palette"
-        brandName="Design System"
-        systemName="Starter Kit"
-        version="1.0"
-      />
-      <PageContainer>
-        <Typography variant="h4" sx={ { fontWeight: 700, mb: 1 } }>
-          Color Palette (원시 색상)
-        </Typography>
-        <Typography variant="body1" color="text.secondary" sx={ { mb: 4 } }>
-          MUI에서 제공하는 기본 색상 팔레트입니다. 이 색상들을 조합하여 테마를 구성합니다.
-        </Typography>
-
-        <Divider sx={ { mb: 4 } } />
-
-        <PaletteScale name="Blue" colorObj={ blue } description="Primary 색상의 기반" />
-        <PaletteScale name="Blue Grey" colorObj={ blueGrey } description="Secondary 색상의 기반" />
-        <PaletteScale name="Grey" colorObj={ grey } description="텍스트, 배경, 보더" />
-        <PaletteScale name="Red" colorObj={ red } description="Error 상태" />
-        <PaletteScale name="Orange" colorObj={ orange } description="Warning 상태" />
-        <PaletteScale name="Green" colorObj={ green } description="Success 상태" />
-        <PaletteScale name="Light Blue" colorObj={ lightBlue } description="Info 상태" />
-
-        <SectionTitle title="명도 가이드" />
-
-        <TableContainer>
-          <Table size="small">
-            <TableBody>
-              <TableRow>
-                <TableCell sx={ { fontWeight: 600, width: '20%' } }>50-100</TableCell>
-                <TableCell>매우 밝음 - 배경색</TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell sx={ { fontWeight: 600 } }>200-300</TableCell>
-                <TableCell>밝음 - hover, 보더</TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell sx={ { fontWeight: 600 } }>400-500</TableCell>
-                <TableCell>기본 - main 색상</TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell sx={ { fontWeight: 600 } }>600-700</TableCell>
-                <TableCell>어두움 - active, dark</TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell sx={ { fontWeight: 600 } }>800-900</TableCell>
-                <TableCell>매우 어두움 - 텍스트</TableCell>
-              </TableRow>
-            </TableBody>
-          </Table>
-        </TableContainer>
-      </PageContainer>
-    </>
-  ),
+  render: () => <PalettePage />,
 };
 
 /** 2. Semantic Tokens - 역할별 색상 */
@@ -434,12 +430,12 @@ export const SemanticTokens = {
           <SemanticColorBlock
             name="Primary"
             colorObj={ theme.palette.primary }
-            description="CTA 버튼, 링크, 선택된 상태"
+            description="Key Black: 주요 버튼, 강조 숫자"
           />
           <SemanticColorBlock
             name="Secondary"
             colorObj={ theme.palette.secondary }
-            description="보조 버튼, 태그"
+            description="Panel Teal: 사진 위 글자가 놓이는 어두운 면"
           />
 
           <SectionTitle
@@ -450,7 +446,7 @@ export const SemanticTokens = {
           <SemanticColorBlock
             name="Error"
             colorObj={ theme.palette.error }
-            description="오류, 삭제, 위험"
+            description="Alert Red: 경고, 일요일, 확인 필요"
           />
           <SemanticColorBlock
             name="Warning"
@@ -465,8 +461,19 @@ export const SemanticTokens = {
           <SemanticColorBlock
             name="Info"
             colorObj={ theme.palette.info }
-            description="정보, 안내"
+            description="Free Blue: 무료 취소, 토요일"
           />
+
+          <SectionTitle
+            title="리조트 악센트"
+            description="리조트 라벨, 필터 선택 표시, 카드의 리조트 표식에만 씁니다. 리조트 이름을 늘 함께 둡니다."
+          />
+
+          <Box sx={ { display: 'flex', flexWrap: 'wrap', gap: 1, mb: 6 } }>
+            <SingleColorBlock name="resort.nb.main" color={ theme.palette.resort.nb.main } />
+            <SingleColorBlock name="resort.sv.main" color={ theme.palette.resort.sv.main } isDarkText />
+            <SingleColorBlock name="resort.hm.main" color={ theme.palette.resort.hm.main } />
+          </Box>
 
           <SectionTitle title="텍스트 및 배경 색상" />
 

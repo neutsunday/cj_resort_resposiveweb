@@ -8,38 +8,105 @@
  * - **Sharp Corners**: borderRadius 0 (날카로운 모서리)
  * - **Dimmed Shadow**: offset 없이 blur만 사용하는 은은한 그림자
  * - **Pure White**: 깔끔한 흰색 배경
- * - **Brand Blue**: Primary 색상 #0000FF
+ * - **Quiet Monochrome**: Primary는 Key Black(grey 900), 리조트 색은 표시로만
  *
- * 값의 근거: docs/{project}/03-visual-direction.md 3절·5절. 상수 이름은 03 3.1 이름 열과 같게 둔다.
+ * 값의 근거: docs/nbpm-resort/03-visual-direction.md 3절·5절. 상수 이름은 03 3.1 이름 열과 같게 둔다.
+ * 색 값은 모두 잠정이다. 바꿀 때는 03 문서 3절·5절을 먼저 고친다.
  */
 
 import { createTheme } from '@mui/material/styles';
-import { blueGrey, grey } from '@mui/material/colors';
 
 // ============================================================
 // 1. Color Tokens (색상 토큰)
 // ============================================================
+
+/**
+ * Primitive: 색 단계 (03 3.4절, 잠정)
+ * OKLCH 명도를 단계별로 고정. 굵게 표시된 HTML 원래 값은 nb 700, sv 400, hm 800.
+ */
+const greyScale = {
+  50: '#F6F6F6',
+  100: '#E5E5E5',
+  200: '#CCCCCC',
+  300: '#AAAAAA',
+  400: '#888888',
+  500: '#666666',
+  600: '#555555',
+  700: '#333333',
+  800: '#222222',
+  900: '#111111',
+};
+
+const nbScale = {
+  50: '#F2F6F4',
+  100: '#E2EAE6',
+  200: '#C7D5CE',
+  300: '#A5BAB0',
+  400: '#809D90',
+  500: '#5F8474',
+  600: '#3F6B59',
+  700: '#0C4E39',
+  800: '#02402D',
+  900: '#01291C',
+};
+
+const svScale = {
+  50: '#F8F5F0',
+  100: '#EFE7DA',
+  200: '#E0CEB5',
+  300: '#CCB083',
+  400: '#C09A5D',
+  500: '#95743E',
+  600: '#785B2A',
+  700: '#5F4519',
+  800: '#473107',
+  900: '#2F1E00',
+};
+
+const hmScale = {
+  50: '#F8F4F3',
+  100: '#EDE6E4',
+  200: '#D9CECA',
+  300: '#C0B1AA',
+  400: '#A59088',
+  500: '#8D746A',
+  600: '#76594D',
+  700: '#624234',
+  800: '#4F2C1D',
+  900: '#37180A',
+};
+
+/**
+ * Semantic: 역할 색 (03 3.1절 이름 열, 잠정)
+ * 컴포넌트는 이 역할(palette 경로)만 쓴다.
+ */
+const keyBlack = greyScale[900];
+const ink = greyScale[800];
+const subGray = greyScale[600];
+const mutedGray = greyScale[400]; // 비활성 글자에만 (3.54:1)
+const line = greyScale[100];
+const panelTeal = '#0E2A33';
+const alertRed = '#C0392B';
+const freeBlue = '#1F5FA8';
+const nineBridgesGreen = nbScale[700];
+const starvilleSand = svScale[400]; // 면으로만 (2.62:1), 스타빌 글자색은 sv 600
+const hamletBrown = hmScale[800];
+
 const palette = {
   mode: 'light',
-  // 브랜드 색상
+  // 브랜드 색상 (light, dark는 MUI 자동 계산)
   primary: {
-    light: '#6666FF',
-    main: '#0000FF',
-    dark: '#0000B2',
+    main: keyBlack,
     contrastText: '#FFFFFF',
   },
   secondary: {
-    light: blueGrey[700],
-    main: blueGrey[900],
-    dark: '#1a252b',
+    main: panelTeal,
     contrastText: '#FFFFFF',
   },
 
   // 상태 색상 (Feedback)
   error: {
-    light: '#ef5350',
-    main: '#d32f2f',
-    dark: '#c62828',
+    main: alertRed,
     contrastText: '#FFFFFF',
   },
   warning: {
@@ -55,17 +122,15 @@ const palette = {
     contrastText: '#FFFFFF',
   },
   info: {
-    light: '#03a9f4',
-    main: '#0288d1',
-    dark: '#01579b',
+    main: freeBlue,
     contrastText: '#FFFFFF',
   },
 
   // 텍스트 색상
   text: {
-    primary: 'rgba(0, 0, 0, 0.87)',
-    secondary: 'rgba(0, 0, 0, 0.6)',
-    disabled: 'rgba(0, 0, 0, 0.38)',
+    primary: ink,
+    secondary: subGray,
+    disabled: mutedGray,
   },
 
   // 배경 색상
@@ -75,7 +140,7 @@ const palette = {
   },
 
   // 구분선
-  divider: 'rgba(0, 0, 0, 0.12)',
+  divider: line,
 
   // 액션 상태
   action: {
@@ -87,18 +152,14 @@ const palette = {
     focus: 'rgba(0, 0, 0, 0.12)',
   },
 
-  // Grey 스케일
-  grey: {
-    50: grey[50],
-    100: grey[100],
-    200: grey[200],
-    300: grey[300],
-    400: grey[400],
-    500: grey[500],
-    600: grey[600],
-    700: grey[700],
-    800: grey[800],
-    900: grey[900],
+  // Grey 스케일 (03 3.4절)
+  grey: greyScale,
+
+  // 리조트 악센트 (MUI 기본에 없는 키). 리조트 라벨, 필터 선택, 카드 표식에만 쓴다.
+  resort: {
+    nb: { ...nbScale, main: nineBridgesGreen },
+    sv: { ...svScale, main: starvilleSand },
+    hm: { ...hmScale, main: hamletBrown },
   },
 };
 
