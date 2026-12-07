@@ -16,10 +16,10 @@
 | 3.2 이름 사전 | 잠정 | 서버 테이블 없음 |
 | 3.3 객실 정보 노출 단계 | 잠정 | |
 | 4. 인터랙션 원칙 | 잠정 | 01 3절 컨셉 재정의 반영 |
-| 5. 컴포넌트 리스트 | 확정 | 개발자 대응표 후 갱신 |
+| 5. 컴포넌트 리스트 | 잠정 | StayCountdown 추가, 개발자 대응표 후 갱신 |
 
 문서 상태: 잠정 승인 (하드 게이트 충족)
-개정: 2026-12-07 v4 · 변경: 01 v9 컨셉에 맞춰 1.1·1.5절 제목과 4절 원칙·근거 수정
+개정: 2026-12-07 v5 · 변경: 원칙 1·3 통합, Anticipation 원칙(휴가까지 D-n)과 StayCountdown 추가
 
 비고:
 - 통합형 기준으로 설계한다. Gate 페이지만 독립형일 때 쓰고, 나머지 화면은 리조트 필터로 같은 구조를 공유한다 (01 3.3절 운영 형태, 잠정).
@@ -69,7 +69,7 @@
 | 3 | Reserve | 요금·차감 요약을 확인한다 | Allowance R | 회사 지원, 포인트, 박, 현장 지불 |
 | 4 | Reserve | 이용 규정과 위약금에 동의한다 | Resort R | 리조트별 규정 표시 |
 | 5 | Reserve | 예약을 확정한다 | Reservation W, Allowance D | 예약 생성, 한도 차감 |
-| 6 | ReserveComplete | 결과를 확인한다 | Reservation R, Allowance R | 예약 번호, 차감 후 남은 한도 |
+| 6 | ReserveComplete | 결과를 확인한다 | Reservation R, Allowance R | 예약 번호, 차감 후 남은 한도, 휴가까지 D-n |
 
 ### 1.4 내 예약을 확인하고 취소한다
 
@@ -77,8 +77,8 @@
 
 | 단계 | 화면 | 사용자 행동 | 다루는 대상 (R/W/D) | 결과 |
 |---|---|---|---|---|
-| 1 | My | 예약 목록을 기간·리조트·상태로 거른다 | Reservation R | 예약 완료·취소 완료·이용 완료 구분 |
-| 2 | ReservationDetail | 예약 하나를 연다 | Reservation R, RoomType R | 객실 요약, 요금, 무료 취소 기한 |
+| 1 | My | 예약 목록을 기간·리조트·상태로 거른다 | Reservation R | 예약 완료·취소 완료·이용 완료 구분, 다가오는 예약은 D-n |
+| 2 | ReservationDetail | 예약 하나를 연다 | Reservation R, RoomType R | 체크인까지 D-n, 객실 요약, 요금, 무료 취소 기한 |
 | 3 | ReservationDetail | 다이닝을 신청한다 (스타빌·햄릿) | Facility R, Reservation D | 신청 마감·최소 수량 안내 후 저장 |
 | 4 | ReservationDetail | 취소를 누른다 | Resort R, Reservation R | 오늘 취소 시 위약금 미리보기 |
 | 5 | ReservationDetail | 취소를 확정한다 | Reservation D | 상태가 취소 완료로 바뀐다 |
@@ -229,9 +229,9 @@ ReservationDetail
 
 | 원칙 | 근거 (01 3절) | 드러나는 곳 | 유도되는 컴포넌트 유형 |
 |---|---|---|---|
-| 남은 쉼과 한도는 예약 내내 따라다닌다 | Abundance (잠정) | Home, Reserve 전 단계 | 고정 한도 요약 |
+| 남은 쉼은 늘 보이고, 확정 전에는 차감 전후까지 숫자로 | Abundance, 명료함 (잠정) | Home, Reserve 전 단계, 취소 확인 | 고정 한도 요약, 요금·차감 표 |
 | 객실 정보는 페이지를 넘기지 않고 펼친다 | Anticipation (잠정) | Reserve 객실 목록, Rooms | 상세 시트 |
-| 확정 전에 남는 쉼을 먼저, 차감 전후를 숫자로 보여준다 | Abundance, 명료함 (잠정) | Reserve 요약, 취소 확인 | 요금·차감 표 |
+| 예약이 끝나도 휴가까지 남은 날을 함께 센다 | Anticipation (잠정) | ReserveComplete, My, ReservationDetail | 휴가 카운트다운 (D-n) |
 | 고를 수 없는 날짜는 이유와 다음 시점을 말한다 | 명료함 (잠정) | Reserve 달력 | 날짜 상태 범례, 오픈 안내 |
 | 구조는 하나로 두고 풍경은 리조트마다 다르게 | Scenery (잠정), 3.3 운영 형태 | Rooms, Facilities, Offers, Guide | 리조트 필터 |
 
@@ -260,12 +260,13 @@ ReservationDetail
 | DetailSheet | 객실·시설·오퍼 상세 | 신규 | overlay-feedback | 원칙 2, 모바일 하단 |
 | BookingSteps | Reserve 단계 표시 | 신규 | in-page-navigation | MUI Stepper 감쌈 |
 | GuestCounter | Reserve 인원 | 신규 | input | 성인·아동 증감 |
-| FeeBreakdown | Reserve, ReservationDetail | 신규 | data-display | 원칙 3 |
+| FeeBreakdown | Reserve, ReservationDetail | 신규 | data-display | 원칙 1 |
+| StayCountdown | ReserveComplete, My, ReservationDetail | 신규 | data-display | 원칙 3, 체크인까지 D-n |
 | ReservationCard | My 목록 | 신규 | card | 상태·위약금 표시 |
 | NoticeList | Home, Guide | 신규 | data-display | 고정 공지, 분류 |
 | PanoramaViewer | 객실 360° 둘러보기 | 신규 | media | 드래그·자이로·장면 이동 |
 
-합계: 재활용 12행(MUI 입력 4종 포함) · 수정 1 · 신규 10
+합계: 재활용 12행(MUI 입력 4종 포함) · 수정 1 · 신규 11
 
 비고:
 - 날짜 범위 선택은 MUI X의 범위 선택기가 유료(Pro)라서 DateRangeCalendar를 새로 만든다.
