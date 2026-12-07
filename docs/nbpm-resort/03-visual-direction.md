@@ -1,0 +1,226 @@
+# NBPM 리조트 예약: Visual Direction
+
+> 이 문서가 결정하는 것: 정체성과 화면이 어떻게 보이는가
+> 입력: 01 3절 정체성, 02 2.1절 페이지, 02 4절 원칙 · 출력 대상: theme.js, /component-work, /layout-composer, /visual-asset-prompt (넘기는 항목은 이 문서 6절 표)
+
+## 결정 현황
+
+이 표의 확정 항목만 다음 문서가 그대로 인용한다. 잠정은 `(잠정)` 표시를 달고 인용하고, 미정은 인용하지 않는다.
+
+| 섹션 | 상태 | 비고 |
+|---|---|---|
+| 1. 무드 | 잠정 | 승인 대기 |
+| 2. 레이아웃 전략 | 잠정 | 승인 대기 |
+| 3.1 색 | 잠정 | HTML 색 채택 |
+| 3.2 타이포 | 잠정 | 현재 테마 유지 |
+| 3.3 형태·표면·모션 | 잠정 | 현재 테마 유지 |
+| 4. 이미지·에셋 방향 | 잠정 | 실사 추출본만 |
+| 5. 변경 토큰 요약 | 잠정 | 개발자 테마 대조 전 |
+
+문서 상태: 작성 중
+개정: 2026-12-07 v1 · 변경: 최초 초안
+
+비고:
+- 색은 사용자 승인으로 통합안 HTML의 값을 따른다. 서체·레이아웃·컴포넌트 모양은 HTML을 참고하지 않는다 (01 비고 03 제약).
+- 기본은 라이트 화면이고, 사진 위에 글자가 놓이는 영역만 어둡게 한다.
+- 리조트 3곳은 통합 톤 하나에 리조트 악센트 색만 다르게 둔다. 피그마 Variables에서는 Resort 모드 3개가 된다.
+- 토큰 이름과 경로는 개발자 스토리북 테마를 받으면 그 이름에 맞춰 다시 정렬한다.
+
+---
+
+## 1. 무드
+
+- 키워드 (01 3.2절에서 파생): Quiet Monochrome(정돈) · Numbers Forward(명료함·신뢰) · Photo-led Calm(여유·품격)
+- 태도 선언: 색은 무채색이 말하고 리조트 색은 표시로만 쓴다. 숫자가 화면에서 가장 크다. 분위기는 사진이 만든다.
+- 하지 않는 것: 그라디언트, 글래스모피즘, 장식용 스크롤 연출, 큰 면적의 색 배경, 겹겹이 쌓은 그림자
+
+---
+
+## 2. 레이아웃 전략
+
+구조:
+
+| 페이지 (02 2.1절) | 공간 모델 | 아키타입 | 구분 언어 |
+|---|---|---|---|
+| Gate | 유동 | full-bleed-content + uniform-card-grid | 면 |
+| Home | 혼합 | sectioned-stack + stat-band + card-grid | 여백 |
+| Reserve | 혼합 | wizard-stepper + supporting-pane | 선 |
+| ReserveComplete | 고정 | centered-form | 여백 |
+| Rooms | 유동 | uniform-card-grid | 여백 |
+| Facilities | 유동 | card-grid | 여백 |
+| Offers | 유동 | card-grid | 여백 |
+| Guide | 고정 | single-column-feed | 선 |
+| NoticeDetail | 고정 | article-longread | 선 |
+| My | 혼합 | stat-band + single-column-feed | 선 |
+| ReservationDetail | 혼합 | supporting-pane + sectioned-stack | 선 |
+
+콘텐츠 신호 (/layout-composer 입력):
+
+| 페이지 | 밀도 | text / media / repeat / hierarchy |
+|---|---|---|
+| Gate | airy | micro / dominant / few / flat |
+| Home | balanced | short / balanced / many / two-tier |
+| Reserve | compact | mixed / accent / many / deep |
+| ReserveComplete | airy | short / none / single / flat |
+| Rooms | balanced | short / dominant / few / two-tier |
+| Facilities | balanced | short / dominant / many / two-tier |
+| Offers | balanced | short / dominant / few / two-tier |
+| Guide | compact | long / none / many / two-tier |
+| NoticeDetail | airy | long / accent / single / flat |
+| My | compact | short / accent / many / two-tier |
+| ReservationDetail | compact | mixed / accent / single / deep |
+
+- 전역 리듬: 모바일 우선(mobile-first-stack)으로 짜고 데스크톱에서 열을 늘린다. 섹션 사이 수직 간격은 일정한 단계 하나로 통일한다.
+- Reserve의 단계 안 상세는 progressive-disclosure로 펼친다. 데스크톱의 supporting-pane(요금·한도 요약)은 모바일에서 하단 고정 바로 바뀐다.
+- 좌우 여백: 모바일은 화면 가장자리에서 같은 폭, 데스크톱은 최대 폭 고정 후 가운데 정렬.
+
+---
+
+## 3. 토큰 방향
+
+### 3.1 색 (역할 팔레트)
+
+| 역할 | 이름 | 값 | MUI 토큰 | 근거 (01 3절) |
+|---|---|---|---|---|
+| 주요 버튼, 강조 숫자 | Key Black | `#111111` (잠정) | `palette.primary.main` | 한눈에 |
+| 본문 글자 | Ink | `#222222` (잠정) | `palette.text.primary` | 한눈에 |
+| 보조 글자, 캡션 | Sub Gray | `#555555` (잠정) | `palette.text.secondary` | 정돈 |
+| 비활성 글자 | Muted Gray | `#888888` (잠정) | `palette.text.disabled` | 정돈 |
+| 구분선 | Line | `#E5E5E5` (잠정) | `palette.divider` | 정돈 |
+| 사진 위 어두운 면 | Panel Teal | `#0E2A33` (잠정) | `palette.secondary.main` | 환대 |
+| 경고, 일요일, 확인 필요 | Alert Red | `#C0392B` (잠정) | `palette.error.main` | 투명함 |
+| 무료 취소, 토요일 | Free Blue | `#1F5FA8` (잠정) | `palette.info.main` | 투명함 |
+| 나인브릿지 표시 | Nine Bridges Green | `#0C4E39` (잠정) | `palette.resort.nb` | 환대 |
+| 스타빌 표시 | Starville Sand | `#C09A5D` (잠정) | `palette.resort.sv` | 환대 |
+| 해슬리 햄릿 표시 | Hamlet Brown | `#4F2C1D` (잠정) | `palette.resort.hm` | 환대 |
+
+흰 배경 대비 (WCAG 계산값):
+
+| 이름 | 대비 | 사용 제한 |
+|---|---|---|
+| Key Black, Ink, Panel Teal | 15:1 이상 | 없음 |
+| Sub Gray | 7.46:1 | 없음, 캡션도 이 색 |
+| Muted Gray | 3.54:1 | 비활성 글자에만. 일반 글자 금지 |
+| Alert Red, Free Blue | 5.44:1, 6.44:1 | 없음 |
+| Nine Bridges Green, Hamlet Brown | 9.7:1, 12.28:1 | 없음 |
+| Starville Sand | 2.62:1 | 글자·단독 표시 금지. 면으로 쓰고 위 글자는 Key Black (7.2:1) |
+
+비고:
+- 리조트 악센트는 리조트 라벨, 필터 선택 표시, 카드의 리조트 표식에만 쓴다. 색만으로 리조트를 구분하지 않고 리조트 이름을 늘 함께 둔다.
+- 통합안 HTML에 정의만 되고 쓰이지 않은 gold, beige는 넣지 않는다.
+
+### 3.2 타이포
+
+| 역할 | 서체 | 방향 (웨이트·크기·자간) | MUI variant | 근거 (01 3절) |
+|---|---|---|---|---|
+| 제목 (한글) | Pretendard Variable | 800~900, 행간 1.2~1.4 | h1~h6 | 품격 |
+| 리조트명 (영문) | Outfit | 700~900 | h1~h6 영문 부분 | 환대 |
+| 본문 | Pretendard Variable | 400, 16px, 행간 1.6 | body1 | 명료함 |
+| 보조 | Pretendard Variable | 400, 14px, 행간 1.6 | body2 | 정돈 |
+| 한도·요금 숫자 | Pretendard Variable | 600 이상, 고정폭 숫자 | numeric (신규) | 신뢰 |
+
+비고:
+- 서체는 현재 테마를 그대로 쓴다. 바뀌는 것은 숫자용 variant 하나뿐이다.
+- 고정폭 숫자는 `font-variant-numeric: tabular-nums`로 낸다. 차감 전후 값이 위아래로 줄을 맞춘다 (02 4절 원칙 3).
+
+### 3.3 형태·표면·모션
+
+| 축 | 방향 | 값 (잠정 가능) | 근거 (01 3절·02 4절) |
+|---|---|---|---|
+| radius | 전부 각지게 | `shape.borderRadius: 0` (유지) | 정돈 |
+| elevation | 블러만 쓰는 은은한 그림자 | 현재 shadows (유지) | 여유 |
+| 그림자 쓰는 곳 | 시트, 하단 고정 바만 | 카드·버튼에는 없음 | 02 4절 원칙 2 |
+| 시트 전환 | 짧게 올라오고 내려감 | 225ms / 195ms (유지) | 02 4절 원칙 2 |
+| 상태 표현 | 색과 글자·기호를 같이 | 마감·오픈 예정에 문구 병기 | 투명함 |
+
+---
+
+## 4. 이미지·에셋 방향
+
+| 에셋 유형 | 쓰이는 곳 | LOOK 키워드 (1~2) |
+|---|---|---|
+| 리조트 히어로 | Home 첫 화면, Gate | as-shot resort photo |
+| 객실 사진 | RoomSummaryCard, 객실 상세 시트 | as-shot resort photo |
+| 시설·오퍼 썸네일 | Facilities, Offers, Home 카드 | as-shot resort photo |
+| 360° 파노라마 | PanoramaViewer | equirectangular photo |
+| 리조트 로고 | GNB, Gate, 리조트 라벨 | brand mark |
+
+에셋별 방향:
+
+- **리조트 히어로**
+  - FORMAT: 2400×1250 원본, 글자가 놓이는 쪽에만 Panel Teal 반투명 면
+  - LOOK: as-shot resort photo, 색 보정·필터 없음
+  - SUBJECT: 리조트 3곳 대표 풍경 한 장씩 (`hero-nb`, `hero-sv`, `hero-hm`)
+  - 하지 않는 것: 그라디언트 덮개, 흐림 처리
+  - 근거: 01 3.1 환대, 03 1절 Photo-led Calm, 03 3.1 Panel Teal
+- **객실 사진**
+  - FORMAT: 4:3, 카드에는 대표 1장, 시트에는 갤러리
+  - LOOK: as-shot resort photo, 원본 비율 유지
+  - SUBJECT: 객실 6개 타입의 내부
+  - 하지 않는 것: 다른 객실 사진 대체, 생성 이미지
+  - 근거: 01 3.1 투명함, 02 3.3절 요약·상세 단계
+- **시설·오퍼 썸네일**
+  - FORMAT: 1:1, 카드 폭 이하로만 표시 (원본 480px)
+  - LOOK: as-shot resort photo
+  - SUBJECT: 시설, 액티비티, 다이닝, 오퍼 각 1장
+  - 하지 않는 것: 원본보다 크게 늘린 표시
+  - 근거: 01 3.1 투명함, `appendix-content-inventory.md` 3절
+- **360° 파노라마**
+  - FORMAT: 2:1 등장방형, 2048×1024
+  - LOOK: equirectangular photo
+  - SUBJECT: 거실·침실·욕실 샘플 1세트, 화면에 "예시" 표시
+  - 하지 않는 것: 예시 표시 없이 다른 객실처럼 보여주기
+  - 근거: 01 3.1 투명함, 02 3.3절 공간 단계
+- **리조트 로고**
+  - FORMAT: SVG, 단색 또는 원색 그대로
+  - LOOK: brand mark
+  - SUBJECT: 나인브릿지, 스타빌, 해슬리 햄릿 (사용자 보유)
+  - 하지 않는 것: 로고 변형, 리조트 악센트로 다시 칠하기
+  - 근거: 01 3.1 환대, 03 3.1 리조트 악센트
+
+### 4.1 레퍼런스 (사용자 제공만)
+
+해당 없음: 사용자 제공 레퍼런스 없음. `02_research/` 자료는 사용자가 제외했다.
+
+### 4.2 생성 재료
+
+해당 없음: 통합안에서 추출한 실사(`04_assets/prototype-1206/`)만 쓰고 이미지를 생성하지 않는다. 저해상도 업스케일은 보류 중이다.
+
+---
+
+## 5. 변경 토큰 요약 (theme.js 입력)
+
+| 토큰 경로 | 현재값 | 변경값 | 적용 대상 | 근거 (3절 행) |
+|---|---|---|---|---|
+| `palette.primary.main` | `#0000FF` | `#111111` (잠정) | 주요 버튼, 강조 숫자 | 3.1 Key Black |
+| `palette.primary.light`, `.dark` | `#6666FF`, `#0000B2` | MUI 자동 계산 (잠정) | 버튼 상태 | 3.1 Key Black |
+| `palette.text.primary` | `rgba(0, 0, 0, 0.87)` | `#222222` (잠정) | 본문 | 3.1 Ink |
+| `palette.text.secondary` | `rgba(0, 0, 0, 0.6)` | `#555555` (잠정) | 보조 글자 | 3.1 Sub Gray |
+| `palette.text.disabled` | `rgba(0, 0, 0, 0.38)` | `#888888` (잠정) | 비활성 글자 | 3.1 Muted Gray |
+| `palette.divider` | `rgba(0, 0, 0, 0.12)` | `#E5E5E5` (잠정) | 구분선 | 3.1 Line |
+| `palette.secondary.main` | `blueGrey[900]` | `#0E2A33` (잠정) | 사진 위 면 | 3.1 Panel Teal |
+| `palette.error.main` | `#d32f2f` | `#C0392B` (잠정) | 경고, 일요일 | 3.1 Alert Red |
+| `palette.info.main` | `#0288d1` | `#1F5FA8` (잠정) | 무료 취소, 토요일 | 3.1 Free Blue |
+| `palette.resort.nb` | (없음) | `#0C4E39` (잠정) | 리조트 표시 | 3.1 Nine Bridges Green |
+| `palette.resort.sv` | (없음) | `#C09A5D` (잠정) | 리조트 표시 | 3.1 Starville Sand |
+| `palette.resort.hm` | (없음) | `#4F2C1D` (잠정) | 리조트 표시 | 3.1 Hamlet Brown |
+| `typography.h1`~`h6`, `body1`, `body2` | 현재값 | (유지) | 전역 | 3.2 제목·본문·보조 |
+| `typography.numeric` | (없음) | 600, tabular-nums (잠정) | 한도·요금 숫자 | 3.2 한도·요금 숫자 |
+| `shape.borderRadius` | `0` | (유지) | 전역 | 3.3 radius |
+| `shadows` | 블러만 | (유지) | 시트, 하단 바 | 3.3 elevation |
+| `transitions.duration` | 225 / 195 | (유지) | 시트 | 3.3 시트 전환 |
+
+- 근거 칸은 3절 행 이름을 그대로 쓴다. theme 파일의 상수 이름도 3.1절 이름을 따른다 (`keyBlack`, `ink`, `starvilleSand` 등).
+- `palette.resort`는 MUI 기본에 없는 키라서 theme에 새로 추가한다.
+
+---
+
+## 6. 다음 문서로 넘기는 것
+
+| 받는 곳 | 가져가는 것 |
+|---|---|
+| theme.js 수정 | 5절 표 (03 승인과 개발자 테마 대조 후) |
+| /component-work | 3절 토큰 방향, 3.1절 대비 제한, 5절 표 |
+| /layout-composer | 2절 표의 아키타입·콘텐츠 신호 |
+| /visual-asset-prompt | 해당 없음: 생성 이미지 없음 |
+| 피그마 Variables | 3.1절 Semantic 색, Resort 모드 3개(nb·sv·hm) |
