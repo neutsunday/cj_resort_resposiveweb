@@ -9,20 +9,20 @@
 
 | 섹션 | 상태 | 비고 |
 |---|---|---|
-| 1. 무드 | 잠정 | 01 v9 컨셉 반영, 승인 대기 |
-| 2. 레이아웃 전략 | 잠정 | 승인 대기 |
+| 1. 무드 | 잠정 | 01 v12 컨셉 반영, 승인 대기 |
+| 2. 레이아웃 전략 | 잠정 | Home을 풍경 히어로 중심으로, 승인 대기 |
 | 3.1 색 | 잠정 | HTML 색 채택 |
 | 3.2 타이포 | 잠정 | 현재 테마 유지 |
 | 3.3 형태·표면·모션 | 잠정 | 현재 테마 유지 |
 | 3.4 색 단계 (Primitive) | 잠정 | 50~900, 10단계 |
-| 4. 이미지·에셋 방향 | 잠정 | 실사 추출본만 |
+| 4. 이미지·에셋 방향 | 잠정 | 실사 추출본만, 히어로를 Reserve 리조트 선택에도 |
 | 5. 변경 토큰 요약 | 잠정 | 개발자 테마 대조 전 |
 
 문서 상태: 작성 중
-개정: 2026-12-07 v8 · 변경: 01 v11 컨셉 반영, 무드 중심을 Photo-led Calm으로
+개정: 2026-12-07 v9 · 변경: 01 v12·02 v7에 맞춰 Home 아키타입, 히어로 사용처, 제약 출처 수정
 
 비고:
-- 색은 사용자 승인으로 통합안 HTML의 값을 따른다. 서체·레이아웃·컴포넌트 모양은 HTML을 참고하지 않는다 (01 비고 03 제약).
+- 색은 사용자 승인으로 통합안 HTML의 값을 따른다. 서체·레이아웃·컴포넌트 모양은 HTML을 참고하지 않는다 (01 6절 제약).
 - 기본은 라이트 화면이고, 사진 위에 글자가 놓이는 영역만 어둡게 한다.
 - 리조트 3곳은 통합 톤 하나에 리조트 악센트 색만 다르게 둔다. 피그마 Variables에서는 Resort 모드 3개가 된다.
 - 토큰 이름과 경로는 개발자 스토리북 테마를 받으면 그 이름에 맞춰 다시 정렬한다.
@@ -45,7 +45,7 @@
 | 페이지 (02 2.1절) | 공간 모델 | 아키타입 | 구분 언어 |
 |---|---|---|---|
 | Gate | 유동 | full-bleed-content + uniform-card-grid | 면 |
-| Home | 혼합 | sectioned-stack + stat-band + card-grid | 여백 |
+| Home | 혼합 | full-bleed-hero + stat-band + sectioned-stack | 여백 |
 | Reserve | 혼합 | wizard-stepper + supporting-pane | 선 |
 | ReserveComplete | 고정 | centered-form | 여백 |
 | Rooms | 유동 | uniform-card-grid | 여백 |
@@ -61,7 +61,7 @@
 | 페이지 | 밀도 | text / media / repeat / hierarchy |
 |---|---|---|
 | Gate | airy | micro / dominant / few / flat |
-| Home | balanced | short / balanced / many / two-tier |
+| Home | balanced | short / dominant / many / two-tier |
 | Reserve | compact | mixed / accent / many / deep |
 | ReserveComplete | airy | short / none / single / flat |
 | Rooms | balanced | short / dominant / few / two-tier |
@@ -183,7 +183,7 @@ Grey (무채색, HTML에서 쓰인 회색 값으로 구성):
 
 | 에셋 유형 | 쓰이는 곳 | LOOK 키워드 (1~2) |
 |---|---|---|
-| 리조트 히어로 | Home 첫 화면, Gate | as-shot resort photo |
+| 리조트 히어로 | Home 첫 화면, Gate, Reserve 리조트 선택 | as-shot resort photo |
 | 객실 사진 | RoomSummaryCard, 객실 상세 시트 | as-shot resort photo |
 | 시설·오퍼 썸네일 | Facilities, Offers, Home 카드 | as-shot resort photo |
 | 360° 파노라마 | PanoramaViewer | equirectangular photo |

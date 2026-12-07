@@ -10,8 +10,8 @@
 | 섹션 | 상태 | 비고 |
 |---|---|---|
 | 1. UX-flow 시나리오 | 잠정 | 01 5절 과업 5 문구 변경 반영 |
-| 2.1 페이지 리스트 | 확정 | |
-| 2.2 계층 트리 | 잠정 | D-n 위치 추가 |
+| 2.1 페이지 리스트 | 잠정 | Home·ReserveComplete 목적 수정 |
+| 2.2 계층 트리 | 잠정 | D-n 위치 추가, Home 첫 화면을 풍경 중심으로 |
 | 3.1 대상 정의 | 확정 | |
 | 3.2 이름 사전 | 잠정 | 서버 테이블 없음 |
 | 3.3 객실 정보 노출 단계 | 잠정 | |
@@ -19,7 +19,7 @@
 | 5. 컴포넌트 리스트 | 잠정 | StayCountdown 추가, 개발자 대응표 후 갱신 |
 
 문서 상태: 잠정 승인 (하드 게이트 충족)
-개정: 2026-12-07 v6 · 변경: 01 v11 컨셉 반영, 1.1절 제목과 원칙 1 문구를 한도 표현으로 되돌림
+개정: 2026-12-07 v7 · 변경: 01 v12에 맞춰 Home 첫 화면과 리조트 선택을 풍경 중심으로, 표시값 "머물 수 있는 날" 반영
 
 비고:
 - 통합형 기준으로 설계한다. Gate 페이지만 독립형일 때 쓰고, 나머지 화면은 리조트 필터로 같은 구조를 공유한다 (01 3.3절 운영 형태, 잠정).
@@ -40,7 +40,7 @@
 
 | 단계 | 화면 | 사용자 행동 | 다루는 대상 (R/W/D) | 결과 |
 |---|---|---|---|---|
-| 1 | Home | 첫 화면을 연다 | Member R, Allowance R | 회원 유형에 맞는 한도 요약이 먼저 보인다 |
+| 1 | Home | 첫 화면을 연다 | Member R, Allowance R, Resort R | 리조트 풍경 위에 회원 유형에 맞는 한도 요약이 함께 보인다 |
 | 2 | Home | 한도 요약을 읽는다 | Allowance R | 임직원 2종(P, 박), 임원 1종(원) |
 | 3 | Home | 한도 요약을 누른다 | Allowance R | My 한도 상세로 이동 |
 | 4 | My | 사용 내역을 본다 | Allowance R, Reservation R | 어떤 예약이 얼마를 썼는지 보인다 |
@@ -51,7 +51,7 @@
 
 | 단계 | 화면 | 사용자 행동 | 다루는 대상 (R/W/D) | 결과 |
 |---|---|---|---|---|
-| 1 | Reserve | 리조트를 고른다 | Resort R | 오픈 규칙과 남은 한도가 함께 보인다 |
+| 1 | Reserve | 리조트를 고른다 | Resort R, Allowance R | 풍경 사진, 오픈 규칙, 머물 수 있는 날이 함께 보인다 |
 | 2 | Reserve | 체크인·체크아웃을 범위로 고른다 | RoomType R | 날짜별 가능·마감·오픈 예정 상태 표시 |
 | 3 | Reserve | 오픈 예정 날짜를 누른다 | Resort R | 오픈 일시를 알려준다 |
 | 4 | Reserve | 객실 목록을 훑는다 | RoomType R, Allowance R | 카드마다 요약 정보와 1박 차감량 |
@@ -106,9 +106,9 @@
 | 페이지 | 경로 | 한 줄 목적 | 다루는 대상 | 등장 시나리오 |
 |---|---|---|---|---|
 | Gate | `/select` | 독립형일 때만, 리조트 진입 선택 | Resort | (독립형) |
-| Home | `/` | 한도 요약과 리조트 둘러보기 | Allowance, Resort, SpecialOffer, Notice | 1, 5 |
+| Home | `/` | 리조트 풍경과 한도 요약, 둘러보기 | Allowance, Resort, SpecialOffer, Notice | 1, 5 |
 | Reserve | `/reserve` | 날짜 범위, 객실 비교, 정보 입력 | Resort, RoomType, Allowance, Reservation | 2, 3 |
-| ReserveComplete | `/reserve/complete` | 예약 결과와 남은 한도 | Reservation, Allowance | 3 |
+| ReserveComplete | `/reserve/complete` | 예약 결과, 휴가까지 D-n, 남은 한도 | Reservation, Allowance | 3 |
 | Rooms | `/rooms` | 리조트별 객실 둘러보기 | RoomType | 5 |
 | Facilities | `/facilities/:category` | 다이닝·액티비티·편의시설 | Facility | 5 |
 | Offers | `/offers` | 스페셜 오퍼 목록과 상세 | SpecialOffer | 5 |
@@ -127,9 +127,9 @@
 전역: GNB(예약하기, 객실, 다이닝, 액티비티, 편의시설, 혜택, 이용안내, 마이), 회원 전환(프로토타입)
 Gate: 리조트 3곳 선택
 Home
-├── 인사 + 한도 요약
+├── 리조트 풍경 히어로 + 인사 + 한도 요약
 ├── 예약 바로가기
-├── 리조트 소개
+├── 리조트 소개 (세 리조트의 풍경)
 ├── 스페셜 오퍼
 ├── 객실 미리보기
 ├── 시설 미리보기
@@ -137,7 +137,7 @@ Home
 Reserve
 ├── 단계 표시 (날짜·객실 → 정보 입력)
 ├── 한도 요약 (전 단계 유지)
-├── 리조트 선택 + 오픈 규칙
+├── 리조트 선택 (풍경 사진 + 오픈 규칙 + 머물 수 있는 날)
 ├── 날짜 범위 달력 + 상태 범례
 ├── 객실 목록 (요약) → 객실 상세 시트
 ├── 인원·차량·요청 입력
@@ -281,4 +281,4 @@ ReservationDetail
 |---|---|
 | 03-visual-direction | 2.1절 페이지 11개, 페이지별 콘텐츠 신호, 4절 원칙 |
 | /supabase-integration | 해당 없음: 프로토타입은 서버 저장 없음 |
-| /component-work | 5절 신규 10개, 수정 1개 |
+| /component-work | 5절 신규 11개, 수정 1개 |
