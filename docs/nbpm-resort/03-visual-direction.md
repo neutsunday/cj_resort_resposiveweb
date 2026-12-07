@@ -14,17 +14,19 @@
 | 3.1 색 | 잠정 | HTML 색 채택 |
 | 3.2 타이포 | 잠정 | 현재 테마 유지 |
 | 3.3 형태·표면·모션 | 잠정 | 현재 테마 유지 |
+| 3.4 색 단계 (Primitive) | 잠정 | 50~900, 10단계 |
 | 4. 이미지·에셋 방향 | 잠정 | 실사 추출본만 |
 | 5. 변경 토큰 요약 | 잠정 | 개발자 테마 대조 전 |
 
 문서 상태: 작성 중
-개정: 2026-12-07 v1 · 변경: 최초 초안
+개정: 2026-12-07 v2 · 변경: Primitive 색 단계(Grey, 리조트 3색) 추가
 
 비고:
 - 색은 사용자 승인으로 통합안 HTML의 값을 따른다. 서체·레이아웃·컴포넌트 모양은 HTML을 참고하지 않는다 (01 비고 03 제약).
 - 기본은 라이트 화면이고, 사진 위에 글자가 놓이는 영역만 어둡게 한다.
 - 리조트 3곳은 통합 톤 하나에 리조트 악센트 색만 다르게 둔다. 피그마 Variables에서는 Resort 모드 3개가 된다.
 - 토큰 이름과 경로는 개발자 스토리북 테마를 받으면 그 이름에 맞춰 다시 정렬한다.
+- 색은 두 층이다. 3.4절 Primitive(단계값)를 3.1절 Semantic(역할)이 참조한다. 컴포넌트는 Semantic만 쓴다.
 
 ---
 
@@ -82,17 +84,17 @@
 
 | 역할 | 이름 | 값 | MUI 토큰 | 근거 (01 3절) |
 |---|---|---|---|---|
-| 주요 버튼, 강조 숫자 | Key Black | `#111111` (잠정) | `palette.primary.main` | 한눈에 |
-| 본문 글자 | Ink | `#222222` (잠정) | `palette.text.primary` | 한눈에 |
-| 보조 글자, 캡션 | Sub Gray | `#555555` (잠정) | `palette.text.secondary` | 정돈 |
-| 비활성 글자 | Muted Gray | `#888888` (잠정) | `palette.text.disabled` | 정돈 |
-| 구분선 | Line | `#E5E5E5` (잠정) | `palette.divider` | 정돈 |
+| 주요 버튼, 강조 숫자 | Key Black | grey.900 (잠정) | `palette.primary.main` | 한눈에 |
+| 본문 글자 | Ink | grey.800 (잠정) | `palette.text.primary` | 한눈에 |
+| 보조 글자, 캡션 | Sub Gray | grey.600 (잠정) | `palette.text.secondary` | 정돈 |
+| 비활성 글자 | Muted Gray | grey.400 (잠정) | `palette.text.disabled` | 정돈 |
+| 구분선 | Line | grey.100 (잠정) | `palette.divider` | 정돈 |
 | 사진 위 어두운 면 | Panel Teal | `#0E2A33` (잠정) | `palette.secondary.main` | 환대 |
 | 경고, 일요일, 확인 필요 | Alert Red | `#C0392B` (잠정) | `palette.error.main` | 투명함 |
 | 무료 취소, 토요일 | Free Blue | `#1F5FA8` (잠정) | `palette.info.main` | 투명함 |
-| 나인브릿지 표시 | Nine Bridges Green | `#0C4E39` (잠정) | `palette.resort.nb` | 환대 |
-| 스타빌 표시 | Starville Sand | `#C09A5D` (잠정) | `palette.resort.sv` | 환대 |
-| 해슬리 햄릿 표시 | Hamlet Brown | `#4F2C1D` (잠정) | `palette.resort.hm` | 환대 |
+| 나인브릿지 표시 | Nine Bridges Green | nb.700 (잠정) | `palette.resort.nb` | 환대 |
+| 스타빌 표시 | Starville Sand | sv.400 (잠정) | `palette.resort.sv` | 환대 |
+| 해슬리 햄릿 표시 | Hamlet Brown | hm.800 (잠정) | `palette.resort.hm` | 환대 |
 
 흰 배경 대비 (WCAG 계산값):
 
@@ -103,10 +105,12 @@
 | Muted Gray | 3.54:1 | 비활성 글자에만. 일반 글자 금지 |
 | Alert Red, Free Blue | 5.44:1, 6.44:1 | 없음 |
 | Nine Bridges Green, Hamlet Brown | 9.7:1, 12.28:1 | 없음 |
-| Starville Sand | 2.62:1 | 글자·단독 표시 금지. 면으로 쓰고 위 글자는 Key Black (7.2:1) |
+| Starville Sand | 2.62:1 | 면으로만. 위 글자는 Key Black, 스타빌 글자색은 sv.600 |
 
 비고:
 - 리조트 악센트는 리조트 라벨, 필터 선택 표시, 카드의 리조트 표식에만 쓴다. 색만으로 리조트를 구분하지 않고 리조트 이름을 늘 함께 둔다.
+- Starville Sand 위 Key Black 글자는 7.2:1, 스타빌 이름을 색 글자로 쓸 때는 sv.600(6.31:1)을 쓴다.
+- Panel Teal, Alert Red, Free Blue는 단계 없이 단일 값으로 둔다.
 - 통합안 HTML에 정의만 되고 쓰이지 않은 gold, beige는 넣지 않는다.
 
 ### 3.2 타이포
@@ -132,6 +136,43 @@
 | 그림자 쓰는 곳 | 시트, 하단 고정 바만 | 카드·버튼에는 없음 | 02 4절 원칙 2 |
 | 시트 전환 | 짧게 올라오고 내려감 | 225ms / 195ms (유지) | 02 4절 원칙 2 |
 | 상태 표현 | 색과 글자·기호를 같이 | 마감·오픈 예정에 문구 병기 | 투명함 |
+
+### 3.4 색 단계 (Primitive)
+
+Grey (무채색, HTML에서 쓰인 회색 값으로 구성):
+
+| 단계 | 값 | 흰 배경 대비 | 연결된 역할 (3.1절) |
+|---|---|---|---|
+| 50 | `#F6F6F6` | 1.08:1 | 옅은 면 |
+| 100 | `#E5E5E5` | 1.26:1 | Line |
+| 200 | `#CCCCCC` | 1.61:1 | |
+| 300 | `#AAAAAA` | 2.32:1 | |
+| 400 | `#888888` | 3.54:1 | Muted Gray |
+| 500 | `#666666` | 5.74:1 | |
+| 600 | `#555555` | 7.46:1 | Sub Gray |
+| 700 | `#333333` | 12.63:1 | |
+| 800 | `#222222` | 15.91:1 | Ink |
+| 900 | `#111111` | 18.88:1 | Key Black |
+
+리조트 브랜드 (굵게 표시한 값이 HTML 원래 값):
+
+| 단계 | nb (나인브릿지) | sv (스타빌) | hm (해슬리 햄릿) |
+|---|---|---|---|
+| 50 | `#F2F6F4` | `#F8F5F0` | `#F8F4F3` |
+| 100 | `#E2EAE6` | `#EFE7DA` | `#EDE6E4` |
+| 200 | `#C7D5CE` | `#E0CEB5` | `#D9CECA` |
+| 300 | `#A5BAB0` | `#CCB083` | `#C0B1AA` |
+| 400 | `#809D90` | **`#C09A5D`** | `#A59088` |
+| 500 | `#5F8474` | `#95743E` | `#8D746A` |
+| 600 | `#3F6B59` | `#785B2A` | `#76594D` |
+| 700 | **`#0C4E39`** | `#5F4519` | `#624234` |
+| 800 | `#02402D` | `#473107` | **`#4F2C1D`** |
+| 900 | `#01291C` | `#2F1E00` | `#37180A` |
+
+비고:
+- 생성 방식: OKLCH 색공간에서 단계별 명도를 고정하고 기준색의 색상(hue)을 유지했다. 기준색의 명도에 가장 가까운 단계에는 HTML 원래 값을 그대로 둔다.
+- 흰 배경 위 글자로 쓸 수 있는 단계(4.5:1 이상): grey 500 이상, nb 600 이상, sv 500 이상, hm 500 이상.
+- 단계 이름 50~900은 MUI `palette.grey`와 피그마 변수 경로(`grey/50`, `resort/nb/50`)에 그대로 쓴다.
 
 ---
 
@@ -192,18 +233,19 @@
 
 | 토큰 경로 | 현재값 | 변경값 | 적용 대상 | 근거 (3절 행) |
 |---|---|---|---|---|
-| `palette.primary.main` | `#0000FF` | `#111111` (잠정) | 주요 버튼, 강조 숫자 | 3.1 Key Black |
+| `palette.primary.main` | `#0000FF` | grey.900 (잠정) | 주요 버튼, 강조 숫자 | 3.1 Key Black |
 | `palette.primary.light`, `.dark` | `#6666FF`, `#0000B2` | MUI 자동 계산 (잠정) | 버튼 상태 | 3.1 Key Black |
-| `palette.text.primary` | `rgba(0, 0, 0, 0.87)` | `#222222` (잠정) | 본문 | 3.1 Ink |
-| `palette.text.secondary` | `rgba(0, 0, 0, 0.6)` | `#555555` (잠정) | 보조 글자 | 3.1 Sub Gray |
-| `palette.text.disabled` | `rgba(0, 0, 0, 0.38)` | `#888888` (잠정) | 비활성 글자 | 3.1 Muted Gray |
-| `palette.divider` | `rgba(0, 0, 0, 0.12)` | `#E5E5E5` (잠정) | 구분선 | 3.1 Line |
+| `palette.text.primary` | `rgba(0, 0, 0, 0.87)` | grey.800 (잠정) | 본문 | 3.1 Ink |
+| `palette.text.secondary` | `rgba(0, 0, 0, 0.6)` | grey.600 (잠정) | 보조 글자 | 3.1 Sub Gray |
+| `palette.text.disabled` | `rgba(0, 0, 0, 0.38)` | grey.400 (잠정) | 비활성 글자 | 3.1 Muted Gray |
+| `palette.divider` | `rgba(0, 0, 0, 0.12)` | grey.100 (잠정) | 구분선 | 3.1 Line |
 | `palette.secondary.main` | `blueGrey[900]` | `#0E2A33` (잠정) | 사진 위 면 | 3.1 Panel Teal |
 | `palette.error.main` | `#d32f2f` | `#C0392B` (잠정) | 경고, 일요일 | 3.1 Alert Red |
 | `palette.info.main` | `#0288d1` | `#1F5FA8` (잠정) | 무료 취소, 토요일 | 3.1 Free Blue |
-| `palette.resort.nb` | (없음) | `#0C4E39` (잠정) | 리조트 표시 | 3.1 Nine Bridges Green |
-| `palette.resort.sv` | (없음) | `#C09A5D` (잠정) | 리조트 표시 | 3.1 Starville Sand |
-| `palette.resort.hm` | (없음) | `#4F2C1D` (잠정) | 리조트 표시 | 3.1 Hamlet Brown |
+| `palette.grey[50~900]` | MUI 기본 grey | 3.4 Grey 표 (잠정) | Semantic 색의 원천 | 3.4 Grey |
+| `palette.resort.nb[50~900]` | (없음) | 3.4 nb 열, main=700 (잠정) | 리조트 표시 | 3.1 Nine Bridges Green |
+| `palette.resort.sv[50~900]` | (없음) | 3.4 sv 열, main=400 (잠정) | 리조트 표시 | 3.1 Starville Sand |
+| `palette.resort.hm[50~900]` | (없음) | 3.4 hm 열, main=800 (잠정) | 리조트 표시 | 3.1 Hamlet Brown |
 | `typography.h1`~`h6`, `body1`, `body2` | 현재값 | (유지) | 전역 | 3.2 제목·본문·보조 |
 | `typography.numeric` | (없음) | 600, tabular-nums (잠정) | 한도·요금 숫자 | 3.2 한도·요금 숫자 |
 | `shape.borderRadius` | `0` | (유지) | 전역 | 3.3 radius |
@@ -211,7 +253,8 @@
 | `transitions.duration` | 225 / 195 | (유지) | 시트 | 3.3 시트 전환 |
 
 - 근거 칸은 3절 행 이름을 그대로 쓴다. theme 파일의 상수 이름도 3.1절 이름을 따른다 (`keyBlack`, `ink`, `starvilleSand` 등).
-- `palette.resort`는 MUI 기본에 없는 키라서 theme에 새로 추가한다.
+- `palette.resort`는 MUI 기본에 없는 키라서 theme에 새로 추가한다. 각 리조트 색은 단계 10개와 `main`(기준 단계)을 갖는다.
+- Semantic 토큰은 원값을 쓰지 않고 `palette.grey`·`palette.resort` 단계를 참조한다.
 
 ---
 
@@ -223,4 +266,5 @@
 | /component-work | 3절 토큰 방향, 3.1절 대비 제한, 5절 표 |
 | /layout-composer | 2절 표의 아키타입·콘텐츠 신호 |
 | /visual-asset-prompt | 해당 없음: 생성 이미지 없음 |
-| 피그마 Variables | 3.1절 Semantic 색, Resort 모드 3개(nb·sv·hm) |
+| 피그마 Variables Primitives | 3.4절 `grey/50~900`, `resort/{nb,sv,hm}/50~900` |
+| 피그마 Variables Semantic | 3.1절 역할(Primitives 참조), Resort 모드 3개 |
