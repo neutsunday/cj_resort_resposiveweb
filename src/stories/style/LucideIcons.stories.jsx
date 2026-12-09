@@ -85,7 +85,7 @@ export const Docs = {
           Lucide Icons
         </Typography>
         <Typography variant="body1" color="text.secondary" sx={ { mb: 4 } }>
-          새로 만드는 컴포넌트의 아이콘 세트입니다. 기본값(24px, 선 2)을 쓰고 색은 글자색을 따릅니다.
+          새로 만드는 컴포넌트의 아이콘 세트입니다. 24px, 선 1.5를 쓰고 색은 글자색을 따릅니다.
         </Typography>
 
         { ICON_GROUPS.map((group) => (
@@ -131,7 +131,7 @@ export const Playground = {
   args: {
     name: 'CalendarCheck',
     size: 24,
-    strokeWidth: 2,
+    strokeWidth: 1.5,
   },
   argTypes: {
     name: {

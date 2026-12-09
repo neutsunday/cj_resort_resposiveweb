@@ -33,7 +33,7 @@ sx={{ p: 2, m: 3, gap: 1 }}
 
 #### 아이콘
 - 새로 만드는 컴포넌트는 Lucide(`lucide-react`) 아이콘을 쓴다. `import { CalendarCheck } from 'lucide-react';`
-- 색은 `color="currentColor"`(기본값)로 두고 부모의 theme 색을 물려받는다. 크기·선 굵기는 기본값(24px, 2)을 쓴다.
+- 색은 `color="currentColor"`(기본값)로 두고 부모의 theme 색을 물려받는다. 크기는 기본값 24px, 선 굵기는 1.5다. 선 굵기는 앱(`src/App.jsx`)과 스토리북(`.storybook/preview.jsx`) 최상단의 `LucideProvider strokeWidth={1.5}`가 정하므로 아이콘마다 `strokeWidth`를 쓰지 않는다. 근거는 03 3.3절.
 - 스타터킷 기존 컴포넌트의 @mui/icons-material, pixelarticons는 그대로 둔다. 새 코드에 섞어 쓰지 않는다.
 - `src/stories/style/LucideIcons.stories.jsx` 참고
 

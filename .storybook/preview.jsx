@@ -1,5 +1,6 @@
 import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
+import { LucideProvider } from 'lucide-react';
 
 import { defaultTheme } from '../src/styles/themes';
 
@@ -69,9 +70,11 @@ const preview = {
     (Story) => (
       <ThemeProvider theme={defaultTheme}>
         <CssBaseline />
-        <div style={{ width: '100%', paddingTop: '40px' }}>
-          <Story />
-        </div>
+        <LucideProvider strokeWidth={1.5}>
+          <div style={{ width: '100%', paddingTop: '40px' }}>
+            <Story />
+          </div>
+        </LucideProvider>
       </ThemeProvider>
     ),
   ],

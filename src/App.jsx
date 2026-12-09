@@ -3,6 +3,7 @@ import { ThemeProvider } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import { LucideProvider } from 'lucide-react';
 
 import { defaultTheme as theme } from './styles/themes';
 
@@ -30,11 +31,13 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <BrowserRouter>
-        <Routes>
-          <Route index element={<HomePage />} />
-        </Routes>
-      </BrowserRouter>
+      <LucideProvider strokeWidth={1.5}>
+        <BrowserRouter>
+          <Routes>
+            <Route index element={<HomePage />} />
+          </Routes>
+        </BrowserRouter>
+      </LucideProvider>
     </ThemeProvider>
   );
 }
