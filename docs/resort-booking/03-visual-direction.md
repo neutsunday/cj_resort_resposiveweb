@@ -1,4 +1,4 @@
-# NBPM 리조트 예약: Visual Direction
+# 임직원 리조트 예약: Visual Direction
 
 > 이 문서가 결정하는 것: 정체성과 화면이 어떻게 보이는가
 > 입력: 01 3절 정체성, 02 2.1절 페이지, 02 4절 원칙 · 출력 대상: theme.js, /component-work, /layout-composer, /visual-asset-prompt (넘기는 항목은 이 문서 6절 표)

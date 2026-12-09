@@ -10,7 +10,7 @@
  * - **Pure White**: 깔끔한 흰색 배경
  * - **Quiet Monochrome**: Primary는 Key Black(grey 900), 리조트 색은 표시로만
  *
- * 값의 근거: docs/nbpm-resort/03-visual-direction.md 3절·5절. 상수 이름은 03 3.1 이름 열과 같게 둔다.
+ * 값의 근거: docs/resort-booking/03-visual-direction.md 3절·5절. 상수 이름은 03 3.1 이름 열과 같게 둔다.
  * 색 값은 모두 잠정이다. 바꿀 때는 03 문서 3절·5절을 먼저 고친다.
  */
 

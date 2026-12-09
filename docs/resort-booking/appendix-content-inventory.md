@@ -1,7 +1,7 @@
-# NBPM 리조트 예약: Appendix Content Inventory
+# 임직원 리조트 예약: Appendix Content Inventory
 
 > 이 문서가 결정하는 것: 리조트별로 어떤 콘텐츠·이미지·카피가 있고 무엇이 비어 있는가
-> 입력: `02_research/prototype-1206/data-extract.json`, `04_assets/prototype-1206/` · 출력 대상: 02 3절, `src/data/nbpm-resort/`, 03 4절
+> 입력: `02_research/prototype-1206/data-extract.json`, `04_assets/prototype-1206/` · 출력 대상: 02 3절, `src/data/resort-booking/`, 03 4절
 
 ## 결정 현황
 

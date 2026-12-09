@@ -1,4 +1,4 @@
-# NBPM 리조트 예약: Project Summary
+# 임직원 리조트 예약: Project Summary
 
 > 이 문서가 결정하는 것: 왜 만들고, 누구를 위해, 무엇을 다루며, 어떤 과업을 이루게 하는가
 > 입력: 없음 · 출력 대상: 02-ux-flow, 03-visual-direction (넘기는 항목은 이 문서 7절 표)

@@ -1,4 +1,4 @@
-# NBPM 리조트 예약: UX Flow
+# 임직원 리조트 예약: UX Flow
 
 > 이 문서가 결정하는 것: 각 과업을 어떤 화면과 데이터로 이루는가
 > 입력: 01 4절 사용자·대상, 01 5절 과업 · 출력 대상: 03-visual-direction, /supabase-integration, /component-work (넘기는 항목은 이 문서 6절 표)
@@ -209,7 +209,7 @@ ReservationDetail
 | `SpecialOffer` | 스페셜 오퍼 | `specialOffer` | (정적) | (정적) |
 
 비고:
-- 파일 위치는 `src/data/nbpm-resort/{코드 식별자}.js`. 원천은 `02_research/prototype-1206/data-extract.json`.
+- 파일 위치는 `src/data/resort-booking/{코드 식별자}.js`. 원천은 `02_research/prototype-1206/data-extract.json`.
 - 실서비스 전환 시 예상 테이블명: resorts, room_types, facilities, members, allowances, reservations, notices, special_offers. `sql-reserved-words.md`와 대조해 충돌 없음(`user` 대신 `members`).
 
 ### 3.3 객실 정보 노출 단계
